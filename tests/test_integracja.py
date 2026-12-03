@@ -8,7 +8,10 @@ from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import issue_registry as ir
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant_custom_component.common import (
+    MockConfigEntry,
+    async_fire_time_changed,
+)
 from pytest_homeassistant_custom_component.test_util.aiohttp import (
     AiohttpClientMocker,
 )
@@ -177,3 +180,39 @@ async def test_zgloszenie_gdy_brak_harmonogramu_na_nowy_rok(
     zgloszenie = rejestr.async_get_issue(DOMAIN, f"{ZGLOSZENIE_BRAK}_{wpis.entry_id}")
     assert zgloszenie is not None
     assert zgloszenie.translation_placeholders["rok"] == "2027"
+
+
+async def test_sensory_najblizszego_wywozu(hass: HomeAssistant, strona_gminy) -> None:
+    await _dodaj(hass)
+
+    assert hass.states.get("sensor.wywoz_zmieszane").state == "2026-12-04"
+    assert hass.states.get("sensor.wywoz_zmieszane_selektywne").state == "2026-12-18"
+    # wielkogabaryty 2026 już były, a harmonogramu na 2027 jeszcze nie ma
+    assert hass.states.get("sensor.wywoz_wielkogabaryty").state == "unknown"
+
+
+async def test_sensor_przeskakuje_o_polnocy(
+    hass: HomeAssistant, strona_gminy, freezer
+) -> None:
+    await _dodaj(hass)
+
+    freezer.move_to("2026-12-04T23:00:10+00:00")  # 5 grudnia, 00:00:10 w Polsce
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+
+    stan = hass.states.get("sensor.wywoz_zmieszane")
+    assert stan.state == "2026-12-30"
+    assert stan.attributes["inny_dzien"] is True
+
+
+async def test_kalendarz_podaje_nadchodzace_terminy(
+    hass: HomeAssistant, strona_gminy
+) -> None:
+    await _dodaj(hass)
+
+    nadchodzace = hass.states.get(KALENDARZ).attributes["nadchodzace"]
+    assert nadchodzace == [
+        {"data": "2026-12-04", "rodzaj": "zmieszane", "inny_dzien": False},
+        {"data": "2026-12-18", "rodzaj": "zmieszane_selektywne", "inny_dzien": False},
+        {"data": "2026-12-30", "rodzaj": "zmieszane", "inny_dzien": True},
+    ]
