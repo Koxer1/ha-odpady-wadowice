@@ -10,6 +10,10 @@ Czyta oficjalne harmonogramy (PDF) publikowane przez gminę na
   - **Wywóz śmieci (zmieszane)**
   - **Wywóz śmieci (zmieszane + selektywne)**
   - **Wywóz wielkogabarytów**
+- Sensory z datą najbliższego wywozu każdego rodzaju: `sensor.wywoz_zmieszane`,
+  `sensor.wywoz_zmieszane_selektywne`, `sensor.wywoz_wielkogabaryty` (atrybut
+  `inny_dzien`), oraz atrybut `nadchodzace` kalendarza z listą przyszłych terminów
+  (dla kart pulpitu).
 - W opisie wydarzenia: co wystawić (bio od kwietnia do października ze
   zmieszanymi, od listopada do marca z selektywnymi), godzina 7:00 i dopisek,
   gdy wywóz wypada w inny dzień tygodnia niż zwykle (czerwona kursywa w PDF-ie).

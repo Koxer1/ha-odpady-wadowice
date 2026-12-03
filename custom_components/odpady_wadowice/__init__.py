@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant
 
 from .coordinator import OdpadyCoordinator
 
-PLATFORMS = [Platform.CALENDAR]
+PLATFORMS = [Platform.CALENDAR, Platform.SENSOR]
 
 type OdpadyConfigEntry = ConfigEntry[OdpadyCoordinator]
 
