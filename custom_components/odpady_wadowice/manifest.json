@@ -1,13 +1,17 @@
 {
   "domain": "odpady_wadowice",
   "name": "Odpady Wadowice",
-  "codeowners": ["@Koxer1"],
+  "codeowners": [
+    "@Koxer1"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/Koxer1/ha-odpady-wadowice",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Koxer1/ha-odpady-wadowice/issues",
-  "requirements": ["pypdf>=5.1.0"],
-  "version": "0.1.0"
+  "requirements": [
+    "pypdf>=5.1.0"
+  ],
+  "version": "0.2.0"
 }
