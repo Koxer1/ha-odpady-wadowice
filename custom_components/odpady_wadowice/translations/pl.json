@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Odpady Wadowice",
+        "description": "Podaj miejscowość (np. Wysoka) albo ulicę w Wadowicach lub Choczni, tak jak w harmonogramie gminy.",
+        "data": {
+          "miejscowosc": "Miejscowość lub ulica"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie udało się połączyć ze stroną gminy wadowice.pl.",
+      "nie_znaleziono": "Nie ma takiej miejscowości ani ulicy w harmonogramie gminy.",
+      "blad_odczytu": "Nie udało się odczytać harmonogramu gminy (PDF w nieznanym układzie)."
+    },
+    "abort": {
+      "already_configured": "Ta miejscowość jest już dodana."
+    }
+  },
+  "issues": {
+    "brak_harmonogramu": {
+      "title": "Brak harmonogramu wywozu na {rok}",
+      "description": "Na wadowice.pl nie ma jeszcze harmonogramu dla {miejscowosc} na {rok} rok. Integracja sprawdza stronę dwa razy dziennie i wczyta go sama, gdy gmina go opublikuje."
+    },
+    "blad_odczytu": {
+      "title": "Nie udało się odczytać harmonogramu wywozu",
+      "description": "Harmonogram na {lata} jest na wadowice.pl, ale integracja nie umie znaleźć w nim {miejscowosc} (zmiana układu PDF-a albo podziału na strefy). Kalendarz pokazuje tylko wcześniej odczytane terminy."
+    }
+  }
+}
