@@ -70,9 +70,20 @@ class KalendarzWywozu(CoordinatorEntity[OdpadyCoordinator], CalendarEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Skąd pochodzą terminy."""
         dane = self.coordinator.data
+        dzis = dt_util.now().date()
         return {
             "miejscowosc": self.coordinator.miejscowosc,
             "strefa": dane.strefa,
             "lata": dane.lata,
             "zrodlo": dane.zrodlo,
+            # do list na pulpicie: karta nie ma dostępu do calendar.get_events
+            "nadchodzace": [
+                {
+                    "data": t.data.isoformat(),
+                    "rodzaj": t.rodzaj,
+                    "inny_dzien": t.inny_dzien,
+                }
+                for t in dane.terminy
+                if t.data >= dzis
+            ],
         }
