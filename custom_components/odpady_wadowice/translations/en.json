@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Odpady Wadowice",
+        "description": "Enter a village (e.g. Wysoka) or a street in Wadowice or Chocznia, as written in the municipality schedule.",
+        "data": {
+          "miejscowosc": "Village or street"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to wadowice.pl.",
+      "nie_znaleziono": "This village or street is not in the municipality schedule.",
+      "blad_odczytu": "Could not read the municipality schedule (unknown PDF layout)."
+    },
+    "abort": {
+      "already_configured": "This location is already configured."
+    }
+  },
+  "issues": {
+    "brak_harmonogramu": {
+      "title": "No waste collection schedule for {rok}",
+      "description": "wadowice.pl has no {rok} schedule for {miejscowosc} yet. The integration checks the site twice a day and loads it once the municipality publishes it."
+    },
+    "blad_odczytu": {
+      "title": "Could not read the waste collection schedule",
+      "description": "The {lata} schedule is on wadowice.pl, but {miejscowosc} could not be found in it (changed PDF layout or zones). The calendar only shows dates read earlier."
+    }
+  }
+}
